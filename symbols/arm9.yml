@@ -5294,7 +5294,7 @@ No params.
         EU: 0x20198C0
         NA: 0x2019824
         JP: 0x201987C
-      description: "r0: background music ID"
+      description: "return: background music ID"
     - name: IsSongOver
       address:
         EU: 0x20198EC
