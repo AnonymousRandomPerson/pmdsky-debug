@@ -686,34 +686,34 @@ struct dse_driver_work {
 ASSERT_SIZE(struct dse_driver_work, 7872); // Likely longer.
 
 struct audio_thread_config {
-    /* 0x00 */ bool commands_pending;
-    /* 0x01 */ bool initialized;
-    /* 0x02 */ uint8_t padding[2];
+    bool commands_pending; // 0x0
+    bool initialized;      // 0x1
+    uint8_t padding[2];    // 0x2
 
-    /* 0x04 */ struct thread_descriptor dispatcher;
-    /* 0x18 */ struct thread_descriptor worker;
-    /* 0x2C */ struct thread_descriptor playback_monitor;
+    struct thread_descriptor dispatcher;       // 0x4
+    struct thread_descriptor worker;           // 0x18
+    struct thread_descriptor playback_monitor; // 0x2C
 };
 ASSERT_SIZE(struct audio_thread_config, 64);
 
 struct audio_cooldowns {
-    int16_t
-        text_sound_cooldown; // 0x0: cooldown for SE SE_TEXT_REVEAL (text sound), in update calls
-    int16_t field_0x2;       // 0x2: purpose not yet identified
+    // 0x0: cooldown for SE SE_TEXT_REVEAL (text sound), in update calls
+    int16_t text_sound_cooldown;
+    int16_t field_0x2; // 0x2: purpose not yet identified
 };
 ASSERT_SIZE(struct audio_cooldowns, 4);
 
 struct music_command_state {
-    /* 0x00 */ uint16_t bgm_playing_id;   // Retained during fade-out
-    /* 0x02 */ uint16_t bgm_requested_id; // Cleared when a stop is requested
-    /* 0x04 */ uint16_t bgm_requested_volume;
-    /* 0x06 */ uint16_t bgm2_playing_id;   // Retained during fade-out
-    /* 0x08 */ uint16_t bgm2_requested_id; // Cleared when a stop is requested
-    /* 0x0A */ uint16_t bgm2_requested_volume;
-    /* 0x0C */ uint16_t me_requested_id;
-    /* 0x0E */ uint16_t field_0xE;
-    /* 0x10 */ uint16_t field_0x10; // Likely unused SE ID, initialized to SE_NONE (none)
-    /* 0x12 */ uint16_t field_0x12;
+    uint16_t bgm_playing_id;        // 0x0: Retained during fade-out
+    uint16_t bgm_requested_id;      // 0x2: Cleared when a stop is requested
+    uint16_t bgm_requested_volume;  // 0x4
+    uint16_t bgm2_playing_id;       // 0x6: Retained during fade-out
+    uint16_t bgm2_requested_id;     // 0x8: Cleared when a stop is requested
+    uint16_t bgm2_requested_volume; // 0xA
+    uint16_t me_requested_id;       // 0xC
+    uint16_t field_0xE;             // 0xE
+    uint16_t field_0x10;            // 0x10: Likely unused SE ID, initialized to SE_NONE (none)
+    uint16_t field_0x12;            // 0x12
 };
 ASSERT_SIZE(struct music_command_state, 20);
 
@@ -724,74 +724,74 @@ struct audio_memory {
 ASSERT_SIZE(struct audio_memory, 8);
 
 struct audio_state {
-    /* 0x00 */ uint32_t bgm_handle;       // DSE sequence handle for the primary BGM player
-    /* 0x04 */ uint32_t bgm_bank_handle;  // DSE SWD bank handle for the primary BGM player
-    /* 0x08 */ uint32_t bgm2_handle;      // DSE sequence handle for the second BGM player
-    /* 0x0C */ uint32_t bgm2_bank_handle; // DSE SWD bank handle for the second BGM player
-    /* 0x10 */ uint32_t me_handle;        // DSE sequence handle for the music effect
-    /* 0x14 */ uint32_t me_bank_handle;   // DSE SWD bank handle for the music effect
+    uint32_t bgm_handle;       // 0x0: DSE sequence handle for the primary BGM player
+    uint32_t bgm_bank_handle;  // 0x4: DSE SWD bank handle for the primary BGM player
+    uint32_t bgm2_handle;      // 0x8: DSE sequence handle for the second BGM player
+    uint32_t bgm2_bank_handle; // 0xC: DSE SWD bank handle for the second BGM player
+    uint32_t me_handle;        // 0x10: DSE sequence handle for the music effect
+    uint32_t me_bank_handle;   // 0x14: DSE SWD bank handle for the music effect
 
-    // Coordinates ME playback and BGM suspension/resumption.
+    // 0x18: Coordinates ME playback and BGM suspension/resumption.
     // 0 = normal BGM operation; 1 = ME handling, including restoring BGM afterward.
-    /* 0x18 */ int me_mode;
+    int me_mode;
 
-    /* 0x1C */ int bgm_state;       // 0 = inactive, 1 = setup, 2 = active
-    /* 0x20 */ uint16_t bgm_id;     // MUSIC_NONE_0x3E7 = none
-    /* 0x22 */ uint16_t bgm_volume; // 0x100 = full volume
+    int bgm_state;       // 0x1C: 0 = inactive, 1 = setup, 2 = active
+    uint16_t bgm_id;     // 0x20: MUSIC_NONE_0x3E7 = none
+    uint16_t bgm_volume; // 0x22: 0x100 = full volume
 
-    /* 0x24 */ struct iovec bgm_bank_file;     // SOUND/BGM/bgm%04d.swd, selected by BGM ID
-    /* 0x2C */ struct iovec bgm_wave_buffer;   // Sample buffer populated by DseSwd_LoadWaves
-    /* 0x34 */ struct iovec bgm_sequence_file; // SOUND/BGM/bgm%04d.smd, selected by BGM ID
+    struct iovec bgm_bank_file;     // 0x24: SOUND/BGM/bgm%04d.swd, selected by BGM ID
+    struct iovec bgm_wave_buffer;   // 0x2C: Sample buffer populated by DseSwd_LoadWaves
+    struct iovec bgm_sequence_file; // 0x34: SOUND/BGM/bgm%04d.smd, selected by BGM ID
 
-    // Signal count incremented by BgmSignalCallback and consumed by PollBgmSignal.
-    /* 0x3C */ int pending_bgm_signals;
+    // 0x3C: Signal count incremented by BgmSignalCallback and consumed by PollBgmSignal.
+    int pending_bgm_signals;
 
-    // Last observed primary BGM loop count, used to detect a newly completed loop.
-    /* 0x40 */ int bgm_previous_loop_count;
+    // 0x40: Last observed primary BGM loop count, used to detect a newly completed loop.
+    int bgm_previous_loop_count;
 
-    /* 0x44 */ int bgm2_state;       // 0 = inactive, 1 = setup, 2 = active
-    /* 0x48 */ uint16_t bgm2_id;     // MUSIC_NONE_0x3E7 = none
-    /* 0x4A */ uint16_t bgm2_volume; // 0x100 = full volume
+    int bgm2_state;       // 0x44: 0 = inactive, 1 = setup, 2 = active
+    uint16_t bgm2_id;     // 0x48: MUSIC_NONE_0x3E7 = none
+    uint16_t bgm2_volume; // 0x4A: 0x100 = full volume
 
     // The second BGM player uses the same file naming scheme as the primary player.
-    /* 0x4C */ struct iovec bgm2_bank_file;     // SOUND/BGM/bgm%04d.swd
-    /* 0x54 */ struct iovec bgm2_wave_buffer;   // Sample buffer populated by DseSwd_LoadWaves
-    /* 0x5C */ struct iovec bgm2_sequence_file; // SOUND/BGM/bgm%04d.smd
+    struct iovec bgm2_bank_file;     // 0x4C: SOUND/BGM/bgm%04d.swd
+    struct iovec bgm2_wave_buffer;   // 0x54: Sample buffer populated by DseSwd_LoadWaves
+    struct iovec bgm2_sequence_file; // 0x5C: SOUND/BGM/bgm%04d.smd
 
-    /* 0x64 */ int me_state;        // 0 = inactive, 1 = setup, 2 = active
-    /* 0x68 */ uint16_t me_id;      // ME_NONE = none
-    /* 0x6A */ uint16_t field_0x6A; // Purpose unknown
+    int me_state;        // 0x64: 0 = inactive, 1 = setup, 2 = active
+    uint16_t me_id;      // 0x68: ME_NONE = none
+    uint16_t field_0x6A; // 0x6A: Purpose unknown
 
-    /* 0x6C */ struct iovec me_bank_file;     // SOUND/ME/me.swd, used for all ME IDs
-    /* 0x74 */ struct iovec me_sequence_file; // SOUND/ME/me%04d.smd, selected by ME ID
+    struct iovec me_bank_file;     // 0x6C: SOUND/ME/me.swd, used for all ME IDs
+    struct iovec me_sequence_file; // 0x74: SOUND/ME/me%04d.smd, selected by ME ID
 
     // Resident system SE resources, selected by game SE category 0x3F.
-    /* 0x7C */ uint32_t system_se_handle;      // DSE handle for the loaded system SED container
-    /* 0x80 */ uint32_t system_se_bank_handle; // DSE handle for its SWD bank
-    /* 0x84 */ uint32_t system_se_last_dse_id; // Combined DSE ID of the last system SE submitted
+    uint32_t system_se_handle;      // 0x7C: DSE handle for the loaded system SED container
+    uint32_t system_se_bank_handle; // 0x80: DSE handle for its SWD bank
+    uint32_t system_se_last_dse_id; // 0x84: Combined DSE ID of the last system SE submitted
 
     // Resident motion SE resources, selected by game SE category 0x01.
-    /* 0x88 */ uint32_t motion_se_handle;      // DSE handle for the loaded motion SED container
-    /* 0x8C */ uint32_t motion_se_bank_handle; // DSE handle for its SWD bank
-    /* 0x90 */ uint32_t motion_se_last_dse_id; // Combined DSE ID of the last motion SE submitted
+    uint32_t motion_se_handle;      // 0x88: DSE handle for the loaded motion SED container
+    uint32_t motion_se_bank_handle; // 0x8C: DSE handle for its SWD bank
+    uint32_t motion_se_last_dse_id; // 0x90: Combined DSE ID of the last motion SE submitted
 
     // SE resources loaded dynamically for other SE categories.
-    /* 0x94 */ int dynamic_se_state;          // 0 = inactive, 1 = setup, 2 = active
-    /* 0x98 */ uint16_t dynamic_se_id;        // SE_NONE = none
-    /* 0x9A */ uint16_t dynamic_se_loaded_id; // SE_NONE = none
+    int dynamic_se_state;          // 0x94: 0 = inactive, 1 = setup, 2 = active
+    uint16_t dynamic_se_id;        // 0x98: SE_NONE = none
+    uint16_t dynamic_se_loaded_id; // 0x9A: SE_NONE = none
 
-    // Loaded SED container; filename stem is selected by the game SE category.
-    /* 0x9C */ struct iovec dynamic_se_file; // SOUND/SE/%s.sed
+    // 0x9C: Loaded SED container; filename stem is selected by the game SE category.
+    struct iovec dynamic_se_file; // SOUND/SE/%s.sed
 
-    // SWD dependencies reported by DseSe_GetUsedBankIDs for the selected SE.
+    // 0xA4: SWD dependencies reported by DseSe_GetUsedBankIDs for the selected SE.
     // Each file is SOUND/SWD/%03d.swd, numbered by the low byte of its bank ID.
-    /* 0xA4 */ struct iovec dynamic_se_bank_files[4];
+    struct iovec dynamic_se_bank_files[4];
 
-    /* 0xC4 */ int dynamic_se_bank_count;           // Number of loaded entries in the bank arrays
-    /* 0xC8 */ uint32_t dynamic_se_handle;          // DSE handle for the loaded SED container
-    /* 0xCC */ uint32_t dynamic_se_bank_handles[4]; // DSE SWD handles corresponding to bank_files
-    /* 0xDC */ uint32_t dynamic_se_dse_id;          // Combined DSE ID of the selected dynamic SE
-}; // Size: 0xE0
+    int dynamic_se_bank_count;           // 0xC4: Number of loaded entries in the bank arrays
+    uint32_t dynamic_se_handle;          // 0xC8: DSE handle for the loaded SED container
+    uint32_t dynamic_se_bank_handles[4]; // 0xCC: DSE SWD handles corresponding to bank_files
+    uint32_t dynamic_se_dse_id;          // 0xDC: Combined DSE ID of the selected dynamic SE
+};
 ASSERT_SIZE(struct audio_state, 224);
 
 #endif

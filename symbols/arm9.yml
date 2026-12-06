@@ -4526,7 +4526,7 @@ arm9:
         
         See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
         
-        returns: playing background music ID
+        return: playing background music ID
     - name: IsBgmOverVeneer
       address:
         EU: 0x2017BA8
@@ -4537,7 +4537,7 @@ arm9:
         
         See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
         
-        returns: true if the background music is over
+        return: true if the background music is over
     - name: IsBgmPlaying
       address:
         EU: 0x2017BB4
@@ -4545,7 +4545,7 @@ arm9:
         JP: 0x2017B70
       description: |-
         r0: background music ID
-        returns: true if background music is playing
+        return: true if background music is playing
     - name: PlayBgmByIdVeneer
       address:
         EU: 0x2017BF4
@@ -4611,7 +4611,7 @@ arm9:
         JP: 0x2017BEC
       description: |-
         r0: background music ID
-        returns: true if background music 2 is playing
+        return: true if background music 2 is playing
     - name: PlayBgm2ByIdVeneer
       address:
         EU: 0x2017C70
@@ -4712,7 +4712,7 @@ arm9:
         Wrapper around IsSeActiveVeneer.
         
         r0: sound effect ID
-        returns: True if the sound effect is active.
+        return: True if the sound effect is active.
     - name: PlaySeByIdVolumeVeneer
       address:
         EU: 0x2017D10
@@ -4830,19 +4830,19 @@ arm9:
         EU: 0x2017E1C
         NA: 0x2017D80
         JP: 0x2017DD8
-      description: "returns: playing background music ID"
+      description: "return: playing background music ID"
     - name: GetRequestedBgmId
       address:
         EU: 0x2017E50
         NA: 0x2017DB4
         JP: 0x2017E0C
-      description: "returns: requested background music ID"
+      description: "return: requested background music ID"
     - name: IsBgmOver
       address:
         EU: 0x2017E84
         NA: 0x2017DE8
         JP: 0x2017E40
-      description: "returns: true if the background music is over"
+      description: "return: true if the background music is over"
     - name: PlayBgmById
       address:
         EU: 0x2017E90
@@ -4900,19 +4900,19 @@ arm9:
         
         See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
         
-        returns: true if there is a pending BGM signal or BGM is inactive, false otherwise.
+        return: true if there is a pending BGM signal or BGM is inactive, false otherwise.
     - name: GetPlayingBgm2Id
       address:
         EU: 0x2018058
         NA: 0x2017FBC
         JP: 0x2018014
-      description: "returns: playing background music ID 2 ID"
+      description: "return: playing background music ID 2 ID"
     - name: GetRequestedBgm2Id
       address:
         EU: 0x201808C
         NA: 0x2017FF0
         JP: 0x2018048
-      description: "returns: requested background music ID 2 ID"
+      description: "return: requested background music ID 2 ID"
     - name: PlayBgm2ById
       address:
         EU: 0x20180C0
@@ -4953,7 +4953,7 @@ arm9:
         EU: 0x201827C
         NA: 0x20181E0
         JP: 0x2018238
-      description: "returns: requested musical sound effect ID"
+      description: "return: requested musical sound effect ID"
     - name: PlayMeById
       address:
         EU: 0x20182A8
@@ -4984,7 +4984,7 @@ arm9:
         See https://developer.arm.com/documentation/dui0474/k/image-structure-and-generation/linker-generated-veneers/what-is-a-veneer-
         
         r0: Sound effect ID
-        returns: True if the sound effect is active.
+        return: True if the sound effect is active.
     - name: PlaySeByIdVolume
       address:
         EU: 0x2018354
@@ -5103,8 +5103,8 @@ arm9:
       description: |-
         First stage of audio command processing, pairs with AudioCommandWorkerLoop.
         Receives commmands from AUDIO_COMMAND_DISPATCHER_QUEUE and either executes them immediately or forwards them to AUDIO_COMMAND_WORKER_QUEUE.
-
-No params.
+        
+        No params.
     - name: AudioCommandWorkerLoop
       address:
         EU: 0x20188A0
@@ -5118,7 +5118,7 @@ No params.
         JP: 0x2018AD0
       description: |-
         r0: type
-        returns: audio_command pointer
+        return: audio_command pointer
     - name: SendAudioCommand2
       address:
         EU: 0x2018B80
@@ -5234,7 +5234,7 @@ No params.
         EU: 0x20193A0
         NA: 0x2019304
         JP: 0x201935C
-      description: "Returns: mem_arena pointer"
+      description: "return: mem_arena pointer"
     - name: LoadAudioFile
       address:
         EU: 0x20193B0
@@ -5330,13 +5330,13 @@ No params.
       description: |-
         Consumes one pending BGM signal and returns true. Also returns true if BGM is inactive; otherwise returns false.
         
-        returns: true if there is a pending BGM signal or BGM is inactive, false otherwise.
+        return: true if there is a pending BGM signal or BGM is inactive, false otherwise.
     - name: GetCurrentBgm2Id
       address:
         EU: 0x2019DF4
         NA: 0x2019D58
         JP: 0x2019DB0
-      description: "returns: current background music 2 ID"
+      description: "return: current background music 2 ID"
     - name: PlayBgm2
       address:
         EU: 0x2019E20
@@ -5360,7 +5360,7 @@ No params.
         EU: 0x201A238
         NA: 0x201A19C
         JP: 0x201A1F4
-      description: "returns: current musical sound effect ID"
+      description: "return: current musical sound effect ID"
     - name: PlayME
       address:
         EU: 0x201A264
@@ -5383,7 +5383,7 @@ No params.
         JP: 0x201A4D8
       description: |-
         r0: Sound effect ID
-        returns: True if the sound effect is active.
+        return: True if the sound effect is active.
     - name: PlaySe
       address:
         EU: 0x201A598
@@ -5421,13 +5421,13 @@ No params.
         JP: 0x201AAF8
       description: |-
         r0: sound effect ID
-        returns: True if the sound effect ID is a non-dynamic sound effect category
+        return: True if the sound effect ID is a non-dynamic sound effect category
     - name: BgmSignalCallback
       address:
         EU: 0x201AB58
         NA: 0x201AABC
         JP: 0x201AB14
-      description: "returns: int"
+      description: "return: int"
     - name: FillCopyToFlatVramCommand
       address:
         EU: 0x201AB74
@@ -10639,7 +10639,7 @@ No params.
         
         If true you won't lose your money and items upon fainting. Also used to initialize dungeon_init::skip_faint_animation_flag.
         
-        Returns: True for DUNGEON_CRYSTAL_LAKE and DUNGEON_5TH_STATION_CLEARING, as well as for DUNGEON_DEEP_STAR_CAVE_TEAM_ROGUE if the ground variable SIDE01_BOSS2ND is 0; false otherwise.
+        return: True for DUNGEON_CRYSTAL_LAKE and DUNGEON_5TH_STATION_CLEARING, as well as for DUNGEON_DEEP_STAR_CAVE_TEAM_ROGUE if the ground variable SIDE01_BOSS2ND is 0; false otherwise.
     - name: MissionRewardValidateDungeonId
       address:
         EU: 0x204F490

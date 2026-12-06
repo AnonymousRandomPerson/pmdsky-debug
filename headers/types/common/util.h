@@ -369,28 +369,28 @@ struct ctrdg_lock_by_proc {
 ASSERT_SIZE(struct ctrdg_lock_by_proc, 8);
 
 struct thread_descriptor {
-    /* 0x00 */ void (*entry)(void*);
-    /* 0x04 */ void* stack_bottom;
-    /* 0x08 */ uint32_t stack_size;
-    /* 0x0C */ uint32_t priority;
-    /* 0x10 */ int kind; // thread kind, checked by sub_02002878
+    void (*entry)(void*); // 0x0
+    void* stack_bottom;   // 0x4
+    uint32_t stack_size;  // 0x8
+    uint32_t priority;    // 0xC
+    int kind;             // 0x10: thread kind, checked by [NA]0x2002878
 };
 ASSERT_SIZE(struct thread_descriptor, 20);
 
 struct game_thread {
-    /* 0x00 */ struct thread* thread;
-    /* 0x04 */ struct thread_descriptor descriptor;
-    /* 0x18 */ void* argument;
-    /* 0x1C */ struct thread thread_storage;
+    struct thread* thread;               // 0x0
+    struct thread_descriptor descriptor; // 0x4
+    void* argument;                      // 0x18
+    struct thread thread_storage;        // 0x1C
 };
 ASSERT_SIZE(struct game_thread, 220);
 
 struct priority_mutex {
-    /* 0x00 */ struct os_mutex mutex;
-    /* 0x18 */ struct game_thread* owner_task;
-    /* 0x1C */ int saved_priority;
-    /* 0x20 */ int lock_priority;
-}; // sizeof = 0x24
+    struct os_mutex mutex;          // 0x0
+    struct game_thread* owner_task; // 0x18
+    int saved_priority;             // 0x1C
+    int lock_priority;              // 0x20
+};
 ASSERT_SIZE(struct priority_mutex, 36);
 
 struct os_message_queue {
@@ -404,18 +404,18 @@ struct os_message_queue {
 ASSERT_SIZE(struct os_message_queue, 32);
 
 struct counting_semaphore {
-    /* 0x00 */ void* message_buffer;
-    /* 0x04 */ void* messages[32];
-    /* 0x84 */ struct os_message_queue queue;
-    /* 0xA4 */ int capacity;
-    /* 0xA8 */ int initial_count;
+    void* message_buffer;          // 0x0
+    void* messages[32];            // 0x4
+    struct os_message_queue queue; // 0x84
+    int capacity;                  // 0xA4
+    int initial_count;             // 0xA8
 };
 ASSERT_SIZE(struct counting_semaphore, 172);
 
 struct allocated_message_queue {
-    /* 0x00 */ struct os_message_queue queue;
-    /* 0x20 */ void** allocated_messages;
-    /* 0x24 */ int allocated_capacity;
+    struct os_message_queue queue; // 0x0
+    void** allocated_messages;     // 0x20
+    int allocated_capacity;        // 0x24
 };
 ASSERT_SIZE(struct allocated_message_queue, 40);
 

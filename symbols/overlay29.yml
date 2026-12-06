@@ -2290,19 +2290,19 @@ overlay29:
         EU: 0x22EB8A0
         NA: 0x22EAEF0
         JP: 0x22EC558
-      description: "returns: music ID currently playing"
+      description: "return: music ID currently playing"
     - name: IsDungeonMusicOverrideEventInactive
       address:
         EU: 0x22EB8AC
         NA: 0x22EAEFC
         JP: 0x22EC564
-      description: "returns: bool for whether the dungeon music override event is inactive"
+      description: "return: bool for whether the dungeon music override event is inactive"
     - name: GetDungeonMusicOverrideEvent
       address:
         EU: 0x22EB8D0
         NA: 0x22EAF20
         JP: 0x22EC588
-      description: "returns: dungeon music override event"
+      description: "return: dungeon music override event"
     - name: SetDungeonMusicOverrideEvent
       address:
         EU: 0x22EB8E4
