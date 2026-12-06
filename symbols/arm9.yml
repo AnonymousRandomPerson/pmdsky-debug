@@ -5103,6 +5103,8 @@ arm9:
       description: |-
         First stage of audio command processing, pairs with AudioCommandWorkerLoop.
         Receives commmands from AUDIO_COMMAND_DISPATCHER_QUEUE and either executes them immediately or forwards them to AUDIO_COMMAND_WORKER_QUEUE.
+
+No params.
     - name: AudioCommandWorkerLoop
       address:
         EU: 0x20188A0
